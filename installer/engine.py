@@ -52,6 +52,8 @@ class Installer:
         try:
             p = subprocess.run([self.root / "tools" / tool, *prefix, *args], text=True,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+        except FileNotFoundError:
+            raise FileNotFoundError(f"Install Android platform-tools and put {tool} on PATH, then reopen the installer.") from None
         except subprocess.TimeoutExpired:
             raise Stop(f"{tool} timed out. Check the USB connection and scan again.") from None
         if p.returncode:

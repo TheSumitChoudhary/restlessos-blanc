@@ -15,7 +15,7 @@
     <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 8l11-4v22L3 30z" fill="#293e30"/><path d="M17 4l12 5v21l-12-5z" fill="#628562"/></svg>
     RestlessOS <span class="brand-device">/ blanc</span>
   </a>
-  <nav aria-label="Project"><a href="#hardware">Hardware</a><a href="#verification">Verification</a><a href="#build">Build</a></nav>
+  <nav aria-label="Project"><a href="#hardware">Hardware</a><a href="#verification">Verification</a><a href="#install">Install</a></nav>
 </header>
 <main id="main">
   <section class="hero shell" aria-labelledby="project-title">
@@ -23,7 +23,7 @@
       <div class="hero-meta">Motorola XT2651-2 <span> / </span> Android 17</div>
       <h1 id="project-title">RestlessOS<br><em>for Razr Fold.</em></h1>
       <p>A device-specific Android build for the 2026 Motorola Razr Fold, with Motorola eSIM integration and a reproducible system image.</p>
-      <div class="hero-links"><a class="button" href="#install">Install RestlessOS <span aria-hidden="true">↘</span></a><a class="text-action" href="#hardware">Explore the hardware <span aria-hidden="true">→</span></a></div>
+      <div class="hero-links"><a class="button" href="https://github.com/TheSumitChoudhary/restlessos-blanc/releases/download/v0.1.0-preview.1/RestlessOS-Installer.pyz">Download Linux installer <span aria-hidden="true">↓</span></a><a class="text-action" href="#install">Install guide <span aria-hidden="true">↘</span></a></div>
     </div>
     <div class="hero-art"><img src="assets/razr-fold.svg" width="600" height="480" alt="Illustration of a partially open Razr Fold with a green ribbon flowing across the inner screen"></div>
   </section>
@@ -48,9 +48,15 @@
       </dl>
     </section>
     <section class="section" id="install" aria-labelledby="install-heading">
-      <div class="section-title"><div><h2 id="install-heading">Install from POWER</h2><p>One offline Linux app includes the image, boot files and USB tools.</p></div><a class="button" href="restlessos-installer:open">Open installer <span aria-hidden="true">↗</span></a></div>
-      <p>Open <strong>RestlessOS Installer</strong> from Applications or use the button above. Connect the US Razr Fold and allow USB debugging. The app checks an existing installation or guides you through a clean install on matching Motorola firmware.</p>
-      <p class="caption">A first install requires an unlocked bootloader. Back up your data before unlocking or clean installation. The clean-install flow factory-resets the phone after you confirm. The launcher’s detection was tested on the handset and its flash sequence in simulation. <a href="https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-a">Motorola unlock guide ↗</a></p>
+      <div class="section-title"><div><h2 id="install-heading">Install on your Razr</h2><p>Linux preview 0.1.0 for the US XT2651-2. Vendor build <code>W3WBS36V.36-123-2-ST4.16</code>.</p></div><a class="button" href="https://github.com/TheSumitChoudhary/restlessos-blanc/releases/download/v0.1.0-preview.1/RestlessOS-Installer.pyz">Download Linux installer <span aria-hidden="true">↓</span></a></div>
+      <p><strong>A clean install erases the phone’s internal storage.</strong> Back up before unlocking or installing. The system runs on our test handset. The launcher's clean-install and recovery sequence has been exercised in simulation. <a href="https://github.com/TheSumitChoudhary/restlessos-blanc/releases/tag/v0.1.0-preview.1">Release notes and SHA-256 ↗</a></p>
+      <ol class="install-steps">
+        <li>Use x86-64 Linux with Python 3.11+, PyGObject, GTK 4.12+, Android platform-tools and erofs-utils 1.9.4 with LZ4 HC. Open the download with <code>python3 RestlessOS-Installer.pyz</code>.</li>
+        <li>Connect the Razr by USB and allow debugging for a read-only handset check. A clean install also requires an owner-unlocked bootloader. <a href="https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-a">Motorola unlock guide ↗</a></li>
+        <li>Choose <strong>Prepare firmware</strong> and select the original Motorola RETUS <code>W3WBS36.36-123-2-1</code> ZIP. The app downloads upstream RestlessOS (1.14 GB) and prepares verified images locally. Allow 18 GiB of free space in addition to the ZIP. <a href="https://github.com/TheSumitChoudhary/restlessos-blanc#use-the-installer">Exact firmware filename and digest ↗</a></li>
+        <li>Choose <strong>Review installation</strong> and confirm the factory reset when ready. After setup, enable USB debugging again and choose <strong>Check again</strong>.</li>
+      </ol>
+      <p class="caption">Already registered the launcher on this computer? <a href="restlessos-installer:open">Open installed app ↗</a></p>
     </section>
     <section class="section build" id="build" aria-labelledby="build-heading">
       <div class="section-title"><div><h2 id="build-heading">Build and verify</h2><p>Start with the pinned upstream release and the five Motorola integration files.</p></div></div>
@@ -60,11 +66,11 @@
   --base inputs/base.img \
   --factory inputs/motorola \
   --output build/system.img</code></pre>
-          <p class="small">Use the decompressed upstream image and the five filenames in the manifest. On POWER, add <code>inputs/tools</code> to your path. <a href="baseline/release.json">Build manifest ↗</a></p>
+          <p class="small">Use the decompressed upstream image and the five filenames in the manifest. <a href="baseline/release.json">Build manifest ↗</a></p>
         </article>
         <article><h3>Check your Razr</h3><p>Connect one XT2651-2 over USB and authorize debugging on the handset. With Android platform-tools on your path, run the read-only check.</p>
           <pre><code>python3 check_phone.py</code></pre>
-          <p class="small">On POWER, run <code>python3 check_phone.py --adb inputs/tools/adb</code>. The check covers the model, boot, file hashes, panel modes and eSIM routing.</p>
+          <p class="small">The check covers the model, boot, file hashes, panel modes and eSIM routing.</p>
         </article>
       </div>
       <details><summary>Pinned release and image digests</summary><dl class="hashes">
@@ -75,6 +81,6 @@
     </section>
   </div>
 </main>
-<footer class="shell"><span>Unofficial RestlessOS build for Motorola Razr Fold</span><a href="#main">Back to top ↑</a></footer>
+<footer class="shell"><span>Unofficial RestlessOS build for Motorola Razr Fold · <a href="https://github.com/TheSumitChoudhary/restlessos-blanc">Source on GitHub ↗</a></span><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>

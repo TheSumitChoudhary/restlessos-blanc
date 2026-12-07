@@ -114,3 +114,7 @@ footer { border-top: 1px solid var(--line); min-height: 73px; }
   .hero-links { gap: 12px; }
   .button, .text-action { font-size: 13px; }
 }
+
+.install-steps { padding-inline-start: 1.4rem; }
+.install-steps li { padding-inline-start: .25rem; margin-block: .55rem; }
+#install code { overflow-wrap: anywhere; }
