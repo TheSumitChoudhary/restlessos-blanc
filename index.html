@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13241d">
+<title>RestlessOS for the Motorola Razr Fold</title>
+<meta name="description" content="An unofficial RestlessOS Android 17 system image for the Motorola Razr Fold XT2651-2. Explore the hardware, build the image and check a connected phone.">
+<link rel="stylesheet" href="assets/project.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast shell">
+  <a class="brand" href="#main" aria-label="RestlessOS project home">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 8l11-4v22L3 30z" fill="#293e30"/><path d="M17 4l12 5v21l-12-5z" fill="#628562"/></svg>
+    RestlessOS <span class="brand-device">/ blanc</span>
+  </a>
+  <nav aria-label="Project"><a href="#hardware">Hardware</a><a href="#verification">Verification</a><a href="#build">Build</a></nav>
+</header>
+<main id="main">
+  <section class="hero shell" aria-labelledby="project-title">
+    <div class="hero-content">
+      <div class="hero-meta">Motorola XT2651-2 <span> / </span> Android 17</div>
+      <h1 id="project-title">RestlessOS<br><em>for Razr Fold.</em></h1>
+      <p>A device-specific Android build for the 2026 Motorola Razr Fold, with Motorola eSIM integration and a reproducible system image.</p>
+      <div class="hero-links"><a class="button" href="#hardware">Explore the hardware <span aria-hidden="true">↘</span></a><a class="text-action" href="#build">Build the image <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="hero-art"><img src="assets/razr-fold.svg" width="600" height="480" alt="Illustration of a partially open Razr Fold with a green ribbon flowing across the inner screen"></div>
+  </section>
+  <div class="shell">
+    <section class="section" id="hardware" aria-labelledby="hardware-heading">
+      <div class="section-title"><div><h2 id="hardware-heading">Phone anatomy</h2><p>The displays, hinge and controls on the US Razr Fold.</p></div><a class="figure-link" href="assets/phone-components.svg">Full-size diagram <span aria-hidden="true">↗</span></a></div>
+      <figure class="anatomy">
+        <img class="map-wide" src="assets/phone-components.svg" width="1000" height="365" alt="Folded and unfolded Razr. The cover supports up to 165 Hz and the inner panel up to 120 Hz. Callouts identify the folding hinge, fingerprint power button and USB-C port.">
+        <div class="map-stack">
+          <div class="folded crop"><img src="assets/phone-components.svg" width="1000" height="365" alt="Folded view. The cover display supports 1080 by 2520 at up to 165 Hz. The side power button doubles as a fingerprint reader."></div>
+          <div class="unfolded crop"><img src="assets/phone-components.svg" width="1000" height="365" alt="Open view. The inner display supports 2232 by 2484 at up to 120 Hz. A vertical hinge joins both halves. USB-C carries debugging and data."></div>
+        </div>
+      </figure>
+      <p class="caption">Peak refresh rates come from Android’s display-mode report on the test phone. <a href="https://en-gb.support.motorola.com/app/answers/detail/a_id/191976/~/about-your-hardware---motorola-razr-fold">Motorola hardware guide ↗</a></p>
+    </section>
+    <section class="section verification" id="verification" aria-labelledby="verified-heading">
+      <div class="section-title"><div><h2 id="verified-heading">On the handset</h2><p>Results for the US Razr Fold running this image on slot B.</p></div><time datetime="2026-12-06">06 DEC 2026</time></div>
+      <dl class="results">
+        <div><dt><span class="dot"></span>Reproducible build</dt><dd>The rebuilt system image matched the previously installed image byte for byte. All eight sampled system and eSIM files matched on the phone.</dd></div>
+        <div><dt><span class="dot"></span>Physical fold test</dt><dd>The owner tested folding and unfolding the phone and reported that it worked flawlessly, with no issues in their use.</dd></div>
+        <div><dt><span class="dot"></span>eSIM integration</dt><dd>Android found the eSIM service and routed activation links to SIM Manager. This check covers service discovery. Carrier activation, calls and SMS need separate tests.</dd></div>
+      </dl>
+    </section>
+    <section class="section build" id="build" aria-labelledby="build-heading">
+      <div class="section-title"><div><h2 id="build-heading">Build and verify</h2><p>Start with the pinned upstream release and the five Motorola integration files.</p></div></div>
+      <div class="build-grid">
+        <article><h3>Build on Linux</h3><p>Use Python 3.11+, erofs-utils 1.9.4 with LZ4 HC, and about 9 GiB of free space. From the repository root, use an unused output filename.</p>
+          <pre><code>python3 build.py \
+  --base inputs/base.img \
+  --factory inputs/motorola \
+  --output build/system.img</code></pre>
+          <p class="small">Use the decompressed upstream image and the five filenames in the manifest. On POWER, add <code>inputs/tools</code> to your path. <a href="baseline/release.json">Build manifest ↗</a></p>
+        </article>
+        <article><h3>Check your Razr</h3><p>Connect one XT2651-2 over USB and authorize debugging on the handset. With Android platform-tools on your path, run the read-only check.</p>
+          <pre><code>python3 check_phone.py</code></pre>
+          <p class="small">On POWER, run <code>python3 check_phone.py --adb inputs/tools/adb</code>. The check covers the model, boot, file hashes, panel modes and eSIM routing.</p>
+        </article>
+      </div>
+      <details><summary>Pinned release and image digests</summary><dl class="hashes">
+        <dt>RestlessOS release</dt><dd><a href="https://github.com/cawilliamson/treble_restlessos/releases/tag/17.0.0-202611021750">17.0.0-202611021750 ↗</a></dd>
+        <dt>Motorola firmware</dt><dd><code>W3WBS36V.36-123-2-ST4.16</code></dd>
+        <dt>Upstream image SHA-256</dt><dd><code>c897bdf6c1601103f82c43a3deaead5e97f947efefc5475064941096fce93172</code></dd>
+        <dt>Razr image SHA-256</dt><dd><code>6e18ae8dac70efd3f3460e624414ef4d540cb46532e37f44ba5c97334809ff57</code></dd></dl></details>
+    </section>
+  </div>
+</main>
+<footer class="shell"><span>Unofficial RestlessOS build for Motorola Razr Fold</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

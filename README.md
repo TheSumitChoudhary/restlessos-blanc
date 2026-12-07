@@ -1,10 +1,25 @@
 # RestlessOS for the Motorola Razr Fold
 
-This project builds an unofficial, device-specific Android 17 system image for the Motorola Razr Fold 2026, US model **XT2651-2** (`blanc`). It combines the upstream RestlessOS generic system image with the two Motorola eSIM integration apps and their three permission files. Android uses the phone’s existing Motorola vendor firmware. [Upstream RestlessOS release](https://github.com/cawilliamson/treble_restlessos/releases/tag/17.0.0-202611021750)
+An unofficial Android 17 system image for the 2026 Motorola Razr Fold, US model **XT2651-2** (`blanc`). It combines upstream RestlessOS with two Motorola eSIM integration apps and their three permission files. The phone keeps its Motorola vendor firmware. [Upstream RestlessOS release](https://github.com/cawilliamson/treble_restlessos/releases/tag/17.0.0-202611021750)
+
+Open [the project page](index.html) in a browser to explore the handset and build. It works offline.
+
+[![Folded and open views of the Razr Fold, showing the 165 Hz cover display, 120 Hz inner display, folding hinge, fingerprint power button and USB-C port](assets/phone-components.svg)](assets/phone-components.svg)
+
+The display modes are from the connected handset. Hardware labels follow [Motorola’s Razr Fold guide](https://en-gb.support.motorola.com/app/answers/detail/a_id/191976/~/about-your-hardware---motorola-razr-fold).
 
 ## Verified baseline
 
-On December 6, 2026, a clean rebuild produced an exact byte match to the saved image previously installed on the Razr. On the connected handset, the project verified the model, completed boot, Android build, three upstream files and all five integration files. Both panels advertised their expected maximum modes, 165 Hz on the cover and 120 Hz on the inner screen. Android resolved the eSIM service and routed an activation link to SIM Manager. Carrier activation, calls and SMS require separate functional tests.
+| December 6, 2026 | Result on the XT2651-2 |
+| --- | --- |
+| System image | A clean rebuild matched the previously installed image byte for byte. |
+| Connected handset | The read-only check confirmed the model, completed boot, Android build and all eight sampled file hashes. |
+| Displays | The cover advertised up to 165 Hz and the inner panel up to 120 Hz. |
+| Physical folding | The owner tested folding and unfolding and reported flawless operation, with no issues in their use. |
+| eSIM | Android resolved the eSIM service and routed activation links to SIM Manager. Carrier activation, calls and SMS require separate tests. |
+
+<details>
+<summary>Release, firmware and image digests</summary>
 
 | Item | Value |
 | --- | --- |
@@ -13,6 +28,8 @@ On December 6, 2026, a clean rebuild produced an exact byte match to the saved i
 | Observed boot slot | B |
 | Decompressed upstream image SHA-256 | `c897bdf6c1601103f82c43a3deaead5e97f947efefc5475064941096fce93172` |
 | Razr system image SHA-256 | `6e18ae8dac70efd3f3460e624414ef4d540cb46532e37f44ba5c97334809ff57` |
+
+</details>
 
 ## Build on Linux
 
@@ -38,7 +55,3 @@ python3 check_phone.py
 ```
 
 On POWER you can also use `python3 check_phone.py --adb inputs/tools/adb`. The check exits with a failure if the device, build, sampled files, panel capabilities or eSIM routing differ from the baseline.
-
-## Next handset test
-
-Open and close the physical hinge while an app is visible. Confirm the app moves between panels in both directions and accepts touch on each. This exercises the fold transition and touch routing that a list of supported display modes cannot establish.
