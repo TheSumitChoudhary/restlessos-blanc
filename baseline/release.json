@@ -1,0 +1,21 @@
+{
+  "device": "blanc",
+  "sku": "XT2651-2",
+  "release": "17.0.0-202611021750",
+  "android": "17",
+  "incremental": "2026110200",
+  "base_image_sha256": "c897bdf6c1601103f82c43a3deaead5e97f947efefc5475064941096fce93172",
+  "image_sha256": "6e18ae8dac70efd3f3460e624414ef4d540cb46532e37f44ba5c97334809ff57",
+  "factory_files": {
+    "/system/product/etc/default-permissions/default-permissions-com.google.android.euicc.xml": "811d9309db15e8a1e91d53c3375bbf9c11d321635176df1979758766632ae27a",
+    "/system/product/etc/permissions/privapp-permissions-com.google.android.euicc.xml": "cfb15e72492a39673fcbee48260940958e44bb8d0a7f77e6d2bda9dcb822f4d7",
+    "/system/product/etc/permissions/privapp-permissions-com.oem.euiccpartnerapp.xml": "4ecf63313ef324ac51eb2af794651f431b9d101da50e1baf79344ddc56b61374",
+    "/system/product/priv-app/EuiccGoogle/EuiccGoogle.apk": "3608c2a0057d65d51a74057215bef451ab893ea6d7b0ad176ce1758ae68b38d8",
+    "/system/product/priv-app/EuiccPartnerApp/EuiccPartnerApp.apk": "842eb8e3e6592941c66b233fdf079e9a85239b4c6a4e1d5781c73a7fce122be4"
+  },
+  "system_checks": {
+    "/system/app/RestlessWallpapers/RestlessWallpapers.apk": "7b85e45bc7d5508cad1b34cc21c034fed5c1fabb33eeb894d83c6ce6437c8970",
+    "/system/framework/framework.jar": "f09c953d407e82af2f9770fb1b4d2b5fb1d2a0c2a963a81c9516e80de1256327",
+    "/system/priv-app/RestlessAttention/RestlessAttention.apk": "684753b2cb84a53950598b8b607e580fb27fb84dda25c4736f8d5a856ad0fe34"
+  }
+}
