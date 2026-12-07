@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="name">
+<title id="name">RestlessOS Installer</title>
+<defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#365c46"/><stop offset="1" stop-color="#10291d"/></linearGradient></defs>
+<rect x="3" y="3" width="122" height="122" rx="29" fill="url(#case)" stroke="#738d73" stroke-width="3"/>
+<path d="M21 33L61 20v75l-40 13z" fill="#d6efa4"/><path d="M66 20l40 14v74L66 95z" fill="#88ba91"/>
+<path d="M70 50l13 5v18l-9-3 15 18 15-8-9-3V59l5 2" fill="#213e2e"/>
+</svg>

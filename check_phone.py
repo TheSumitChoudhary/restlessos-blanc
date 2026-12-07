@@ -10,12 +10,14 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--adb", default="adb", help="path to Android platform-tools adb")
+    parser.add_argument("--serial", help="verify a specific device previously selected over USB")
     args = parser.parse_args()
     release = json.loads((Path(__file__).resolve().parent / "baseline/release.json").read_text())
 
     def shell(*command):
         result = subprocess.run(
-            [args.adb, "-d", "shell", *command], check=True, capture_output=True, text=True, timeout=30
+            [args.adb, *(["-s", args.serial] if args.serial else ["-d"]), "shell", *command],
+            check=True, capture_output=True, text=True, timeout=30,
         )
         return result.stdout.strip()
 

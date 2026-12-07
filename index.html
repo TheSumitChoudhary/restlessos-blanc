@@ -23,7 +23,7 @@
       <div class="hero-meta">Motorola XT2651-2 <span> / </span> Android 17</div>
       <h1 id="project-title">RestlessOS<br><em>for Razr Fold.</em></h1>
       <p>A device-specific Android build for the 2026 Motorola Razr Fold, with Motorola eSIM integration and a reproducible system image.</p>
-      <div class="hero-links"><a class="button" href="#hardware">Explore the hardware <span aria-hidden="true">↘</span></a><a class="text-action" href="#build">Build the image <span aria-hidden="true">→</span></a></div>
+      <div class="hero-links"><a class="button" href="#install">Install RestlessOS <span aria-hidden="true">↘</span></a><a class="text-action" href="#hardware">Explore the hardware <span aria-hidden="true">→</span></a></div>
     </div>
     <div class="hero-art"><img src="assets/razr-fold.svg" width="600" height="480" alt="Illustration of a partially open Razr Fold with a green ribbon flowing across the inner screen"></div>
   </section>
@@ -46,6 +46,11 @@
         <div><dt><span class="dot"></span>Physical fold test</dt><dd>The owner tested folding and unfolding the phone and reported that it worked flawlessly, with no issues in their use.</dd></div>
         <div><dt><span class="dot"></span>eSIM integration</dt><dd>Android found the eSIM service and routed activation links to SIM Manager. This check covers service discovery. Carrier activation, calls and SMS need separate tests.</dd></div>
       </dl>
+    </section>
+    <section class="section" id="install" aria-labelledby="install-heading">
+      <div class="section-title"><div><h2 id="install-heading">Install from POWER</h2><p>One offline Linux app includes the image, boot files and USB tools.</p></div><a class="button" href="restlessos-installer:open">Open installer <span aria-hidden="true">↗</span></a></div>
+      <p>Open <strong>RestlessOS Installer</strong> from Applications or use the button above. Connect the US Razr Fold and allow USB debugging. The app checks an existing installation or guides you through a clean install on matching Motorola firmware.</p>
+      <p class="caption">A first install requires an unlocked bootloader. Back up your data before unlocking or clean installation. The clean-install flow factory-resets the phone after you confirm. The launcher’s detection was tested on the handset and its flash sequence in simulation. <a href="https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-a">Motorola unlock guide ↗</a></p>
     </section>
     <section class="section build" id="build" aria-labelledby="build-heading">
       <div class="section-title"><div><h2 id="build-heading">Build and verify</h2><p>Start with the pinned upstream release and the five Motorola integration files.</p></div></div>

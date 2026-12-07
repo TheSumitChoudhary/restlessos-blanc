@@ -8,6 +8,31 @@ Open [the project page](index.html) in a browser to explore the handset and buil
 
 The display modes are from the connected handset. Hardware labels follow [Motorola’s Razr Fold guide](https://en-gb.support.motorola.com/app/answers/detail/a_id/191976/~/about-your-hardware---motorola-razr-fold).
 
+## Install from POWER
+
+Open **RestlessOS Installer** from Applications, connect the XT2651-2 over USB, and authorize debugging on the phone. The app checks the handset immediately. A matching RestlessOS installation gets a read-only verification. For a clean install, the app checks the Motorola firmware and guides you through confirmation before flashing and factory-resetting the phone.
+
+The offline Linux bundle includes the system image, matching boot files and Android platform-tools. It requires x86-64 Linux, Python 3.11+ and GTK 4.12+ with PyGObject. First-time installation requires an owner-unlocked bootloader and the supported Motorola firmware shown below. Back up the phone before unlocking or clean installation. After setup, enable USB debugging again and select **Check again** to verify the booted build. [Motorola bootloader unlock guide](https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-a)
+
+The existing handset installation and read-only launcher checks were verified on POWER. The new launcher's clean-install and recovery sequence has been exercised with a simulated handset. Slot B is the physically tested configuration.
+
+<details>
+<summary>Repackage the Linux launcher</summary>
+
+Use the rebuilt system image, matched Motorola boot image, prepared top-level vbmeta image, original vbmeta_system image and the Linux platform-tools directory from this build. The packager checks all four image digests against the project pins. Choose a new output path.
+
+```sh
+python3 installer/package.py --system build/RestlessOS-blanc-esim.img \
+  --boot inputs/boot.img --vbmeta inputs/vbmeta-disabled.img \
+  --vbmeta-system inputs/vbmeta_system.img --platform-tools inputs/platform-tools \
+  --output build/RestlessOS-Installer.run
+python3 installer/register.py build/RestlessOS-Installer.run
+```
+
+The second command adds the app to the Linux applications menu and connects the project page’s **Open installer** button. The bundle accepts `--verify-package` for an offline integrity check and `--check` for a read-only USB check.
+
+</details>
+
 ## Verified baseline
 
 | December 6, 2026 | Result on the XT2651-2 |
