@@ -28,7 +28,7 @@ The public download contains the launcher and verification metadata. The prepare
 | Connected handset | The read-only check confirmed the model, completed boot, Android build and all eight sampled file hashes. |
 | Displays | The cover advertised up to 165 Hz and the inner panel up to 120 Hz. |
 | Physical folding | The owner tested folding and unfolding and reported flawless operation, with no issues in their use. |
-| eSIM | Android resolved the eSIM service and routed activation links to SIM Manager. Carrier activation, calls and SMS require separate tests. |
+| eSIM | Android resolved the eSIM service and routed activation links to SIM Manager. The owner subsequently confirmed carrier activation works on the tested handset. Calls and SMS have not been independently verified. |
 
 <details>
 <summary>Release, firmware and image digests</summary>
